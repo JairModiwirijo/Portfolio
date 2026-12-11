@@ -36,11 +36,19 @@ header{position:sticky;top:0;z-index:10;background:rgba(245,248,251,.85);backdro
 .logo .dot{color:var(--accent)}
 .mark{display:grid;grid-template-columns:repeat(3,8px);grid-template-rows:repeat(3,8px);gap:2px}
 .mark i{border-radius:2px;background:transparent}
-.mark i.a{background:var(--accent)} .mark i.b{background:#9ED8F2}
+.mark i.g{background:#DDE5EE}
+.mark i.a{background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+.mark i.d2{animation-delay:.8s}.mark i.d3{animation-delay:1.6s}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .links{display:flex;gap:28px;font-size:15px}
-.links a{text-decoration:none;color:var(--text)} .links a:hover{color:var(--ink)}
+.links a{position:relative;text-decoration:none;color:var(--text);transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.links a:hover,.links a.active{color:var(--ink)}
+.links a:hover::after,.links a.active::after{transform:scaleX(1)}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);transition:transform .15s, box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.primary:hover{filter:brightness(1.1);box-shadow:0 12px 28px rgba(37,99,235,.35)}
 .btn.primary{border:0;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 8px 22px rgba(37,99,235,.25)}
 .btn.sm{padding:9px 18px;font-size:14px}
 
@@ -59,6 +67,8 @@ h2{font-size:28px;font-weight:700;margin-top:10px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .traits{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
 .trait{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;font-weight:500;color:var(--ink)}
+.trait{transition:transform .2s, border-color .2s, box-shadow .2s}
+.trait:hover{transform:translateY(-2px);border-color:rgba(30,167,225,.5);box-shadow:0 10px 24px rgba(30,167,225,.12)}
 .trait svg{flex:none;width:32px;height:32px;padding:7px;border-radius:7px;background:var(--chip);stroke:var(--accent);fill:none;stroke-width:2}
 
 section{padding:72px 0;border-top:1px solid var(--line)}
@@ -80,8 +90,12 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .pills span{background:var(--pill);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
 
 /* projects */
-.proj{display:flex;flex-direction:column;padding:26px 24px;transition:box-shadow .2s, transform .2s}
-.proj:hover{box-shadow:0 14px 34px rgba(15,23,42,.08);transform:translateY(-2px)}
+.card{transition:border-color .25s, box-shadow .25s}
+.proj{display:flex;flex-direction:column;padding:26px 24px;transition:box-shadow .25s, transform .25s, border-color .25s}
+.proj:hover{border-color:var(--accent);box-shadow:0 16px 36px rgba(30,167,225,.16);transform:translateY(-4px)}
+.grid3 > .card:not(.proj):hover{border-color:rgba(30,167,225,.5);box-shadow:0 10px 24px rgba(30,167,225,.1)}
+.pills span{transition:background .2s,color .2s}
+.pills span:hover{background:var(--chip);color:var(--chip-ink)}
 .proj .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
 .proj h3{font-size:19px;margin:12px 0 14px}
 .proj p{margin:0 0 20px;font-size:15px;flex:1}
@@ -110,9 +124,24 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 footer{text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted);padding:40px 0 60px}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.reveal,.stagger > *{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in,.stagger.in > *{opacity:1;transform:none}
+.stagger.in > *:nth-child(2){transition-delay:.12s}
+.stagger.in > *:nth-child(3){transition-delay:.24s}
+.stagger.in > *:nth-child(4){transition-delay:.36s}
+.hero > *{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero > :nth-child(1){animation-delay:.1s}
+.hero > :nth-child(2){animation-delay:.25s}
+.hero > :nth-child(3){animation-delay:.45s}
+.hero > :nth-child(4){animation-delay:.6s}
+.hero > :nth-child(5){animation-delay:.75s}
+.traits > *{opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.traits > :nth-child(1){animation-delay:.85s}.traits > :nth-child(2){animation-delay:.95s}
+.traits > :nth-child(3){animation-delay:1.05s}.traits > :nth-child(4){animation-delay:1.15s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.job::before{animation:dot 2.6s ease-in-out infinite}
+@keyframes dot{0%,100%{box-shadow:0 0 0 4px rgba(30,167,225,.18)}50%{box-shadow:0 0 0 8px rgba(30,167,225,.08)}}
+@media (prefers-reduced-motion:reduce){.reveal,.stagger > *,.hero > *,.traits > *{opacity:1;transform:none;transition:none;animation:none}.mark i,.job::before{animation:none}html{scroll-behavior:auto}}
 
 @media (max-width:860px){
   .links{display:none}
@@ -130,7 +159,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent2);outline-offs
 <header>
   <nav class="wrap nav" aria-label="Main">
     <a class="logo" href="#top" aria-label="jair.dev home">
-      <span class="mark" aria-hidden="true"><i class="a"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="a"></i><i class="a"></i><i class="b"></i><i></i></span>
+      <span class="mark" aria-hidden="true"><i class="a"></i><i class="g"></i><i></i><i></i><i class="g"></i><i class="a d2"></i><i class="a d3"></i><i class="g"></i><i></i></span>
       jair<span class="dot">.</span>dev
     </a>
     <div class="links">
@@ -164,7 +193,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent2);outline-offs
         <h2>From Suriname to the Netherlands, one project at a time</h2>
         <p class="lead">A short background on where I come from and what keeps me sharp outside of code.</p>
       </div>
-      <div class="about reveal">
+      <div class="about stagger">
         <div>
           <p>I was born in Suriname and later moved to the Netherlands, where I'm now in my second year of the MBO 4 Software Development program at Firda. Alongside my studies, I work at Jumbo as a shelf stocker, which has taught me a lot about consistency, working under time pressure, and being reliable as part of a team — habits I bring straight into my code.</p>
           <p>Outside of school and work, I play a lot of chess and speedcube — both games of pattern recognition and clean execution, which is honestly the same mindset I use when I'm debugging.</p>
@@ -186,7 +215,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent2);outline-offs
         <h2>What I build with</h2>
         <p class="lead">Still growing this list every semester — these are the tools I'm currently comfortable working in.</p>
       </div>
-      <div class="grid3 reveal">
+      <div class="grid3 stagger">
         <div class="card"><div class="k">Frontend</div><div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
         <div class="card"><div class="k">Backend</div><div class="pills"><span>Python</span><span>PHP</span><span>Laravel</span></div></div>
         <div class="card"><div class="k">Data</div><div class="pills"><span>MySQL</span><span>JSON</span></div></div>
@@ -201,7 +230,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent2);outline-offs
         <h2>A few things I've built</h2>
         <p class="lead">School assignments and self-directed builds across the stack.</p>
       </div>
-      <div class="grid3 reveal">
+      <div class="grid3 stagger">
         <article class="card proj">
           <div class="n">01</div>
           <h3>GameCycle</h3>
@@ -233,7 +262,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent2);outline-offs
         <div class="eyebrow">Experience</div>
         <h2>Where I've worked</h2>
       </div>
-      <div class="timeline reveal">
+      <div class="timeline stagger">
         <div class="job">
           <h3>Shelf Stocker</h3>
           <div class="meta">Jumbo · 1+ year — present</div>
@@ -268,7 +297,13 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent2);outline-offs
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), {threshold: .12}) : null;
-document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+document.querySelectorAll('.reveal,.stagger').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+// underline the nav link of the section in view
+const links = [...document.querySelectorAll('.links a')];
+const spy = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin: '-45% 0px -50% 0px'}) : null;
+document.querySelectorAll('section[id]').forEach(sec => spy && spy.observe(sec));
 </script>
 </body>
 </html>
